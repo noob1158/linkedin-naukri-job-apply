@@ -4,7 +4,7 @@ A Codex skill for finding recent jobs on LinkedIn and Naukri, reviewing visible 
 
 ## What it does
 
-- Uses your resume and the profiles you are signed into to prepare accurate application details.
+- Downloads the source resume from your signed-in Naukri profile, then uses it and your LinkedIn/Naukri profiles to prepare accurate application details.
 - Prioritizes jobs posted in the last seven days, newest first.
 - Checks relevant feed posts for job announcements and flags walk-in interview information.
 - Keeps you in control of sign-in and confirms each application before final submission.
@@ -38,7 +38,7 @@ Create an empty repository on GitHub, then from this project directory run:
 
 ```powershell
 git init
-git add README.md SKILL.md
+git add README.md SKILL.md agents/openai.yaml
 git commit -m "Add LinkedIn and Naukri job application skill"
 git branch -M main
 git remote add origin https://github.com/YOUR-USERNAME/linkedin-naukri-job-apply.git

@@ -11,10 +11,11 @@ Help the user find suitable jobs posted within the last seven days, prioritize t
 
 ## Start with identity and profile
 
-1. Ask the user to provide or select their current resume. Read it for contact details, experience, skills, education, location, notice period, salary expectations, and other application fields. Treat resume details as private and only use them for this task.
-2. Open LinkedIn and Naukri in the Codex browser tabs. Compare the resume name with each signed-in profile name. If a site is signed out, the profile name does not match, or identity is ambiguous, stop on that site and ask the user to sign in to the account they want to use. Never ask for or handle their password or one-time code; let them enter it themselves.
-3. Use the user's profiles to fill gaps and reconcile current role, location, experience, and preferences. If resume and profile conflict, ask which is current before using the conflicting value. Never invent credentials, dates, salary, experience, or answers.
-4. Ask for target role(s), preferred locations/work mode, seniority, and any exclusions if they are not clear from the user's request or materials. Keep only roles with a posting date in the past seven days; sort newest first. If a date is unclear, report that rather than treating it as recent.
+1. Open Naukri in the Codex browser. If the user is signed out, ask them to sign in to the account they want to use; never ask for or handle their password or one-time code.
+2. Download the current resume from the signed-in Naukri profile using its visible resume/download control. Use that downloaded file as the source resume for application details and any application attachment. If multiple resumes are listed, ask which is current. If no resume is available to download, ask the user to add it to Naukri or provide the latest copy they downloaded from Naukri; do not silently substitute another local resume. Compare the resume name to the Naukri profile name and pause if they do not match or identity is ambiguous.
+3. Open LinkedIn in the Codex browser and compare its signed-in profile name with the Naukri profile and downloaded resume. If LinkedIn is signed out, the profile name does not match, or identity is ambiguous, ask the user to sign in to the account they want to use before proceeding on LinkedIn.
+4. Read the Naukri-downloaded resume for contact details, experience, skills, education, location, notice period, salary expectations, and other application fields. Use both profiles to fill gaps and reconcile current role, location, experience, and preferences. If resume and profiles conflict, ask which is current. Never invent credentials, dates, salary, experience, or answers.
+5. Ask for target role(s), preferred locations/work mode, seniority, and any exclusions if they are not clear from the user's request or materials. Keep only roles with a posting date in the past seven days; sort newest first. If a date is unclear, report that rather than treating it as recent.
 
 ## Find opportunities
 
