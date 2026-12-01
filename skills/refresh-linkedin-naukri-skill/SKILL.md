@@ -9,8 +9,8 @@ metadata:
 
 Use this skill when the user asks to refresh or sync the LinkedIn and Naukri job-application skill.
 
-1. Run the installed main skill's `scripts/refresh-skill.ps1` from PowerShell. The default script syncs the main skill to `~/.agents/skills/linkedin-naukri-job-apply` and the refresher to `~/.agents/skills/refresh-linkedin-naukri-skill`; it also updates the legacy `~/.codex/skills` copies when those folders already exist.
-2. Read the script output to confirm the GitHub update and verification succeeded. The script downloads the public repository archive and verifies synced file hashes.
+1. Run the installed main skill's `scripts/refresh-skill.ps1` from PowerShell. The script removes duplicate copies of the two named skills from `~/.agents/skills` and `~/.codex/skills`, then installs one canonical copy of each under `~/.agents/skills`.
+2. Read the script output to confirm the GitHub refresh and hash verification succeeded. It downloads the public repository archive before removing local copies, then reinstalls from that archive.
 3. If the script is missing, try the copy in the local project checkout if available. If neither copy exists or GitHub is unreachable, explain the blocker and give the user the repository link; do not claim the skill was refreshed.
 4. After a successful refresh, tell the user to restart Codex if the updated instructions do not appear in the current skill picker/session.
 

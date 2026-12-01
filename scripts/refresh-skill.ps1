@@ -1,8 +1,3 @@
-param(
-    [string[]]$TargetPath,
-    [string[]]$RefreshSkillTargetPath
-)
-
 $ErrorActionPreference = 'Stop'
 $repoOwner = 'noob1158'
 $repoName = 'linkedin-naukri-job-apply'
@@ -11,21 +6,8 @@ $tempRoot = [System.IO.Path]::GetFullPath([System.IO.Path]::GetTempPath())
 $tempPrefix = $tempRoot.TrimEnd([char[]]@([char]92, [char]47)) + [System.IO.Path]::DirectorySeparatorChar
 $workDir = Join-Path $tempRoot ("ln-job-skill-refresh-" + [guid]::NewGuid().ToString('N'))
 
-if (-not $TargetPath -or $TargetPath.Count -eq 0) {
-    $TargetPath = @((Join-Path $HOME '.agents/skills/linkedin-naukri-job-apply'))
-    $legacyPath = Join-Path $HOME '.codex/skills/linkedin-naukri-job-apply'
-    if (Test-Path -LiteralPath $legacyPath) {
-        $TargetPath += $legacyPath
-    }
-}
-
-if (-not $RefreshSkillTargetPath -or $RefreshSkillTargetPath.Count -eq 0) {
-    $RefreshSkillTargetPath = @((Join-Path $HOME '.agents/skills/refresh-linkedin-naukri-skill'))
-    $legacyRefreshPath = Join-Path $HOME '.codex/skills/refresh-linkedin-naukri-skill'
-    if (Test-Path -LiteralPath $legacyRefreshPath) {
-        $RefreshSkillTargetPath += $legacyRefreshPath
-    }
-}
+$TargetPath = @((Join-Path $HOME '.agents/skills/linkedin-naukri-job-apply'))
+$RefreshSkillTargetPath = @((Join-Path $HOME '.agents/skills/refresh-linkedin-naukri-skill'))
 
 try {
     New-Item -ItemType Directory -Force -Path $workDir | Out-Null
@@ -38,8 +20,34 @@ try {
     if (-not (Test-Path -LiteralPath (Join-Path $sourceDir 'SKILL.md'))) {
         throw 'The GitHub archive did not contain the expected SKILL.md.'
     }
+    $refreshSourceDir = Join-Path $sourceDir 'skills/refresh-linkedin-naukri-skill'
+    if (-not (Test-Path -LiteralPath (Join-Path $refreshSourceDir 'SKILL.md'))) {
+        throw 'The GitHub archive did not contain the expected refresh skill.'
+    }
 
-    $files = Get-ChildItem -LiteralPath $sourceDir -File -Recurse
+    # Remove only the two named skills from the known user skill roots. This clears
+    # legacy copies and the old nested refresh skill before installing one copy.
+    $managedSkillNames = @('linkedin-naukri-job-apply', 'refresh-linkedin-naukri-skill')
+    $managedRoots = @((Join-Path $HOME '.agents/skills'), (Join-Path $HOME '.codex/skills'))
+    foreach ($root in $managedRoots) {
+        $rootFull = [System.IO.Path]::GetFullPath($root).TrimEnd([char[]]@([char]92, [char]47)) + [System.IO.Path]::DirectorySeparatorChar
+        foreach ($skillName in $managedSkillNames) {
+            $candidate = [System.IO.Path]::GetFullPath((Join-Path $root $skillName))
+            if (-not $candidate.StartsWith($rootFull, [System.StringComparison]::OrdinalIgnoreCase)) {
+                throw "Refusing to remove a skill path outside the managed root: $candidate"
+            }
+            if (Test-Path -LiteralPath $candidate) {
+                Remove-Item -LiteralPath $candidate -Recurse -Force
+            }
+        }
+    }
+
+    # Do not nest the standalone refresher inside the main skill, where recursive
+    # discovery can expose it as an extra selector entry.
+    $files = @(Get-ChildItem -LiteralPath $sourceDir -File -Recurse | Where-Object {
+        $relative = $_.FullName.Substring($sourceDir.Length).TrimStart([char[]]@([char]92, [char]47)).Replace([char]92, [char]47)
+        -not $relative.StartsWith('skills/refresh-linkedin-naukri-skill/', [System.StringComparison]::OrdinalIgnoreCase)
+    })
     foreach ($target in $TargetPath) {
         $targetFull = [System.IO.Path]::GetFullPath($target)
         New-Item -ItemType Directory -Force -Path $targetFull | Out-Null
@@ -76,10 +84,6 @@ try {
         }
     }
 
-    $refreshSourceDir = Join-Path $sourceDir 'skills/refresh-linkedin-naukri-skill'
-    if (-not (Test-Path -LiteralPath (Join-Path $refreshSourceDir 'SKILL.md'))) {
-        throw 'The GitHub archive did not contain the expected refresh skill.'
-    }
     $refreshFiles = Get-ChildItem -LiteralPath $refreshSourceDir -File -Recurse
     foreach ($target in $RefreshSkillTargetPath) {
         $targetFull = [System.IO.Path]::GetFullPath($target)

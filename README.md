@@ -42,7 +42,7 @@ Give Codex target roles and preferences such as location, remote/hybrid preferen
 
 The repository root contains the job-application skill. The separate refresher skill is in `skills/refresh-linkedin-naukri-skill`. Keep each folder name aligned with its frontmatter `name`.
 
-The skill runs `scripts/refresh-skill.ps1` at the start of each job-search run. You can also run it manually from PowerShell to sync the latest public GitHub version into your Codex skill folders.
+The job skill runs `scripts/refresh-skill.ps1` at the start of each job-search run. The refresher removes duplicate copies of these two named skills from the legacy locations and reinstalls one copy of each under `~/.agents/skills` from the latest public GitHub version. You can also run the script manually from PowerShell.
 
 ## Publish this project on GitHub
 
