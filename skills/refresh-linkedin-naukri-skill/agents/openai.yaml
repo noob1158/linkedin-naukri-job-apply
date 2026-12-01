@@ -1,0 +1,7 @@
+interface:
+  display_name: "Refresh LinkedIn and Naukri Skill"
+  short_description: "Sync the job-search skill with GitHub"
+  default_prompt: "Use $refresh-linkedin-naukri-skill to sync my installed job-search skill with GitHub."
+
+policy:
+  allow_implicit_invocation: true

@@ -22,10 +22,15 @@ The skill drives the visible browser UI. It does not collect passwords, bypass s
    - Windows: `%USERPROFILE%\.agents\skills\linkedin-naukri-job-apply`
    - macOS/Linux: `~/.agents/skills/linkedin-naukri-job-apply`
 
-3. Restart Codex if the skill does not appear in the skill list.
-4. In Codex, use `/skills` or type `$linkedin-naukri-job-apply`; in ChatGPT desktop, open **Skills** in the sidebar or type `@` to select it.
-5. Ask Codex to find/apply to recent LinkedIn and Naukri jobs.
-6. Sign in yourself to the Naukri and LinkedIn profiles you want to use. The skill downloads the latest resume from Naukri at the start of the search.
+3. To install the separate refresher skill, copy `skills/refresh-linkedin-naukri-skill` to:
+
+   - Windows: `%USERPROFILE%\.agents\skills\refresh-linkedin-naukri-skill`
+   - macOS/Linux: `~/.agents/skills/refresh-linkedin-naukri-skill`
+
+4. Restart Codex if either skill does not appear in the skill list.
+5. In Codex, use `/skills` and search for **LinkedIn and Naukri Job Apply** or **Refresh LinkedIn and Naukri Skill**. You can also type `$linkedin-naukri-job-apply` or `$refresh-linkedin-naukri-skill` directly.
+6. Run the refresher skill whenever you want to sync both local skills to GitHub. Run the job-application skill to search for jobs.
+7. Sign in yourself to the Naukri and LinkedIn profiles you want to use. The job-application skill downloads the latest resume from Naukri at the start of the search.
 
 ## Use
 
@@ -33,7 +38,7 @@ Give Codex target roles and preferences such as location, remote/hybrid preferen
 
 ## Development
 
-The repository root is the installable skill. Edit `SKILL.md`, then copy the repository folder to your local Codex skills directory. Keep the frontmatter `name` aligned with the folder name.
+The repository root contains the job-application skill. The separate refresher skill is in `skills/refresh-linkedin-naukri-skill`. Keep each folder name aligned with its frontmatter `name`.
 
 The skill runs `scripts/refresh-skill.ps1` at the start of each job-search run. You can also run it manually from PowerShell to sync the latest public GitHub version into your Codex skill folders.
 
@@ -43,7 +48,7 @@ Create an empty repository on GitHub, then from this project directory run:
 
 ```powershell
 git init
-git add README.md SKILL.md agents/openai.yaml scripts/refresh-skill.ps1
+git add README.md SKILL.md agents/openai.yaml scripts/refresh-skill.ps1 skills/refresh-linkedin-naukri-skill
 git commit -m "Add LinkedIn and Naukri job application skill"
 git branch -M main
 git remote add origin https://github.com/YOUR-USERNAME/linkedin-naukri-job-apply.git

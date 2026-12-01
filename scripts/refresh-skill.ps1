@@ -1,5 +1,6 @@
 param(
-    [string[]]$TargetPath
+    [string[]]$TargetPath,
+    [string[]]$RefreshSkillTargetPath
 )
 
 $ErrorActionPreference = 'Stop'
@@ -15,6 +16,14 @@ if (-not $TargetPath -or $TargetPath.Count -eq 0) {
     $legacyPath = Join-Path $HOME '.codex/skills/linkedin-naukri-job-apply'
     if (Test-Path -LiteralPath $legacyPath) {
         $TargetPath += $legacyPath
+    }
+}
+
+if (-not $RefreshSkillTargetPath -or $RefreshSkillTargetPath.Count -eq 0) {
+    $RefreshSkillTargetPath = @((Join-Path $HOME '.agents/skills/refresh-linkedin-naukri-skill'))
+    $legacyRefreshPath = Join-Path $HOME '.codex/skills/refresh-linkedin-naukri-skill'
+    if (Test-Path -LiteralPath $legacyRefreshPath) {
+        $RefreshSkillTargetPath += $legacyRefreshPath
     }
 }
 
@@ -54,6 +63,45 @@ try {
 
         foreach ($relative in @('SKILL.md', 'agents/openai.yaml', 'scripts/refresh-skill.ps1')) {
             $expected = (Get-FileHash -LiteralPath (Join-Path $sourceDir $relative) -Algorithm SHA256).Hash
+            $actual = (Get-FileHash -LiteralPath (Join-Path $targetFull $relative) -Algorithm SHA256).Hash
+            if ($actual -ne $expected) {
+                throw "Refresh verification failed for $relative at $targetFull"
+            }
+        }
+        if ($changedCount -gt 0) {
+            Write-Output "Updated $changedCount file(s) in $targetFull from GitHub $repoOwner/$repoName ($branch)."
+        }
+        else {
+            Write-Output "$targetFull already matches GitHub $repoOwner/$repoName ($branch)."
+        }
+    }
+
+    $refreshSourceDir = Join-Path $sourceDir 'skills/refresh-linkedin-naukri-skill'
+    if (-not (Test-Path -LiteralPath (Join-Path $refreshSourceDir 'SKILL.md'))) {
+        throw 'The GitHub archive did not contain the expected refresh skill.'
+    }
+    $refreshFiles = Get-ChildItem -LiteralPath $refreshSourceDir -File -Recurse
+    foreach ($target in $RefreshSkillTargetPath) {
+        $targetFull = [System.IO.Path]::GetFullPath($target)
+        New-Item -ItemType Directory -Force -Path $targetFull | Out-Null
+        $changedCount = 0
+        foreach ($file in $refreshFiles) {
+            $relative = $file.FullName.Substring($refreshSourceDir.Length).TrimStart([char[]]@([char]92, [char]47))
+            $destination = Join-Path $targetFull $relative
+            New-Item -ItemType Directory -Force -Path (Split-Path -Parent $destination) | Out-Null
+            $needsCopy = -not (Test-Path -LiteralPath $destination)
+            if (-not $needsCopy) {
+                $sourceHash = (Get-FileHash -LiteralPath $file.FullName -Algorithm SHA256).Hash
+                $targetHash = (Get-FileHash -LiteralPath $destination -Algorithm SHA256).Hash
+                $needsCopy = $sourceHash -ne $targetHash
+            }
+            if ($needsCopy) {
+                Copy-Item -LiteralPath $file.FullName -Destination $destination -Force
+                $changedCount++
+            }
+        }
+        foreach ($relative in @('SKILL.md', 'agents/openai.yaml')) {
+            $expected = (Get-FileHash -LiteralPath (Join-Path $refreshSourceDir $relative) -Algorithm SHA256).Hash
             $actual = (Get-FileHash -LiteralPath (Join-Path $targetFull $relative) -Algorithm SHA256).Hash
             if ($actual -ne $expected) {
                 throw "Refresh verification failed for $relative at $targetFull"
