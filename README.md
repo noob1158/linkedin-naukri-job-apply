@@ -6,11 +6,12 @@ A Codex skill for finding recent jobs on LinkedIn and Naukri, reviewing visible 
 
 - Downloads a fresh source resume from your signed-in Naukri profile at the start of each job-search run, then uses it and your LinkedIn/Naukri profiles to prepare accurate application details.
 - Bases job searches on your most recent experience and role unless you specify a different target.
+- Checks GitHub for the latest skill files at the start of each run and refreshes the local installation when updates exist.
 - Prioritizes jobs posted in the last seven days, newest first.
 - Checks relevant feed posts for job announcements and flags walk-in interview information.
 - Keeps you in control of sign-in and confirms each application before final submission.
 
-The skill drives the visible browser UI. It does not collect passwords, bypass site controls, invent answers, or submit applications without your confirmation.
+The skill drives the visible browser UI. It does not collect passwords, bypass site controls, or invent answers. It gathers jobs before asking once for batch approval to send the listed applications and profile data.
 
 ## Install in Codex
 
@@ -23,7 +24,7 @@ The skill drives the visible browser UI. It does not collect passwords, bypass s
 3. Restart Codex if the skill does not appear in the skill list.
 4. In Codex, use `/skills` or type `$linkedin-naukri-job-apply`; in ChatGPT desktop, open **Skills** in the sidebar or type `@` to select it.
 5. Ask Codex to find/apply to recent LinkedIn and Naukri jobs.
-6. Provide your resume when prompted. Sign in yourself to the LinkedIn and Naukri profiles you want to use in the Codex browser.
+6. Sign in yourself to the Naukri and LinkedIn profiles you want to use. The skill downloads the latest resume from Naukri at the start of the search.
 
 ## Use
 
@@ -33,13 +34,15 @@ Give Codex target roles and preferences such as location, remote/hybrid preferen
 
 The repository root is the installable skill. Edit `SKILL.md`, then copy the repository folder to your local Codex skills directory. Keep the frontmatter `name` aligned with the folder name.
 
+The skill runs `scripts/refresh-skill.ps1` at the start of each job-search run. You can also run it manually from PowerShell to sync the latest public GitHub version into your Codex skill folders.
+
 ## Publish this project on GitHub
 
 Create an empty repository on GitHub, then from this project directory run:
 
 ```powershell
 git init
-git add README.md SKILL.md agents/openai.yaml
+git add README.md SKILL.md agents/openai.yaml scripts/refresh-skill.ps1
 git commit -m "Add LinkedIn and Naukri job application skill"
 git branch -M main
 git remote add origin https://github.com/YOUR-USERNAME/linkedin-naukri-job-apply.git

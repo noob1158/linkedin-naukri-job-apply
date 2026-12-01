@@ -9,6 +9,11 @@ metadata:
 
 Help the user find suitable jobs posted within the last seven days, prioritize the newest postings, review job-related feed posts, and prepare applications using their real resume and profile information. Use the user's visible Chrome or Codex browser session; do not use scraping, hidden endpoints, or attempt to bypass site controls.
 
+## Refresh the local skill
+
+- At the start of each invocation, run `scripts/refresh-skill.ps1` from the installed skill folder and then reread that folder's `SKILL.md`. Follow the refreshed instructions for this run.
+- If GitHub cannot be reached, continue using the installed instructions and report that refresh could not be completed. Never send resume or profile data to GitHub.
+
 ## Start with identity and profile
 
 1. Open Naukri in the Codex browser. If the user is signed out, ask them to sign in to the account they want to use; never ask for or handle their password or one-time code.
@@ -24,11 +29,18 @@ Help the user find suitable jobs posted within the last seven days, prioritize t
 - Detect walk-in interviews in listings and feed posts. Tell the user the employer, role, venue/location, date and time, eligibility, contact or registration instructions, and source. Highlight urgent or already-past dates. Do not register or contact anyone without explicit user approval.
 - Avoid duplicate applications across search results and feed posts. Keep a concise list of jobs reviewed, excluded, and selected with links and reasons.
 
+## Keep the application run moving
+
+- Complete the eligible searches, profile review, and application preparation in one pass. Use facts from the fresh Naukri resume and the user's Naukri and LinkedIn profiles to fill application fields; do not ask the user mid-run for information already present there.
+- If a required answer is missing or unclear in all three sources, do not guess. Skip that application or unanswered required field where the site allows it, and continue with other eligible jobs. Collect unresolved items for the final report.
+- Do not pause between jobs for repeated confirmations. Once applications are prepared, request one batch approval immediately before sending any applications. List each employer, role, application destination, the Naukri resume being sent, and the profile/contact information and material answers that will be shared. Submit the listed applications after approval; if a job or data to be sent changes, get approval for that change before sending it.
+- Stop after processing the approved applications and reporting submitted, skipped, and blocked items. Do not continue searching after the final report.
+
 ## Prepare and submit
 
 - Tailor answers from the resume and verified profile information. Do not alter the resume or claim qualifications that the user has not supplied.
-- Before a final submit, provide the user the employer, title, location, posting date, application route, resume to be sent, and any nontrivial form answers. Ask for confirmation for that specific application. A general request to apply does not authorize sending an application that the user has not reviewed.
-- Submit only after the user confirms. If a page requires an unsupported step, asks for sensitive information not supplied, presents a legal certification, or offers an unclear answer, stop and ask the user. Never accept terms, attest to facts, pay fees, send messages, or make commitments on the user's behalf without specific approval.
+- Before the batch submit, show the exact employers and jobs, destinations, resume, and application details being transmitted, then wait for the user's approval. Do not submit unlisted applications.
+- If a page requires an unsupported step, CAPTCHA, sensitive information not supplied, legal certification, or unclear answer, skip that application and continue with the rest when possible. Never accept terms, attest to facts, pay fees, send messages, or make commitments on the user's behalf without specific approval.
 - After submission, confirm the observed result accurately. If not submitted, state why. Do not claim success based only on clicking a button.
 
 ## Report
