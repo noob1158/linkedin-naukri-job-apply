@@ -1,0 +1,7 @@
+interface:
+  display_name: "LinkedIn and Naukri Job Apply"
+  short_description: "Find recent jobs and prepare applications"
+  default_prompt: "Use $linkedin-naukri-job-apply to find recent jobs matching my resume."
+
+policy:
+  allow_implicit_invocation: true

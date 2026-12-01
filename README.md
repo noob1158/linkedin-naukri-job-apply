@@ -16,12 +16,13 @@ The skill drives the visible browser UI. It does not collect passwords, bypass s
 1. Download or clone this repository.
 2. Copy this repository folder (the folder containing `SKILL.md`) into your Codex skills directory and name it `linkedin-naukri-job-apply`:
 
-   - Windows: `%USERPROFILE%\.codex\skills\linkedin-naukri-job-apply`
-   - macOS/Linux: `~/.codex/skills/linkedin-naukri-job-apply`
+   - Windows: `%USERPROFILE%\.agents\skills\linkedin-naukri-job-apply`
+   - macOS/Linux: `~/.agents/skills/linkedin-naukri-job-apply`
 
-3. Restart Codex or start a new chat so it discovers the skill.
-4. Invoke it explicitly with `$linkedin-naukri-job-apply`, or ask Codex to find/apply to recent LinkedIn and Naukri jobs.
-5. Provide your resume when prompted. Sign in yourself to the LinkedIn and Naukri profiles you want to use in the Codex browser.
+3. Restart Codex if the skill does not appear in the skill list.
+4. In Codex, use `/skills` or type `$linkedin-naukri-job-apply`; in ChatGPT desktop, open **Skills** in the sidebar or type `@` to select it.
+5. Ask Codex to find/apply to recent LinkedIn and Naukri jobs.
+6. Provide your resume when prompted. Sign in yourself to the LinkedIn and Naukri profiles you want to use in the Codex browser.
 
 ## Use
 
