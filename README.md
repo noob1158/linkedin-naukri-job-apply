@@ -6,6 +6,7 @@ A Codex skill for finding recent jobs on LinkedIn and Naukri, reviewing visible 
 
 - Downloads a fresh source resume from your signed-in Naukri profile at the start of each job-search run, then uses it and your LinkedIn/Naukri profiles to prepare accurate application details.
 - Bases job searches on your most recent experience and role unless you specify a different target.
+- Uses compensation values from your Naukri profile when an application asks about salary or CTC.
 - Checks GitHub for the latest skill files at the start of each run and refreshes the local installation when updates exist.
 - Prioritizes jobs posted in the last seven days, newest first.
 - Checks relevant feed posts for job announcements and flags walk-in interview information.
