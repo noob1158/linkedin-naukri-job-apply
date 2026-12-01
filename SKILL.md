@@ -1,0 +1,35 @@
+---
+name: linkedin-naukri-job-apply
+description: Find and apply to recent, relevant jobs on LinkedIn and Naukri using the user's logged-in Chrome/Codex browser session, resume, and profile details. Use when the user asks for job discovery or application help on these sites.
+metadata:
+  short-description: Find and apply to recent LinkedIn and Naukri jobs
+---
+
+# LinkedIn and Naukri job applications
+
+Help the user find suitable jobs posted within the last seven days, prioritize the newest postings, review job-related feed posts, and prepare applications using their real resume and profile information. Use the user's visible Chrome or Codex browser session; do not use scraping, hidden endpoints, or attempt to bypass site controls.
+
+## Start with identity and profile
+
+1. Ask the user to provide or select their current resume. Read it for contact details, experience, skills, education, location, notice period, salary expectations, and other application fields. Treat resume details as private and only use them for this task.
+2. Open LinkedIn and Naukri in the Codex browser tabs. Compare the resume name with each signed-in profile name. If a site is signed out, the profile name does not match, or identity is ambiguous, stop on that site and ask the user to sign in to the account they want to use. Never ask for or handle their password or one-time code; let them enter it themselves.
+3. Use the user's profiles to fill gaps and reconcile current role, location, experience, and preferences. If resume and profile conflict, ask which is current before using the conflicting value. Never invent credentials, dates, salary, experience, or answers.
+4. Ask for target role(s), preferred locations/work mode, seniority, and any exclusions if they are not clear from the user's request or materials. Keep only roles with a posting date in the past seven days; sort newest first. If a date is unclear, report that rather than treating it as recent.
+
+## Find opportunities
+
+- Search LinkedIn and Naukri using the user's target roles and preferences. Inspect job details, posting date, employer, location, requirements, and application route before recommending or applying.
+- Review relevant LinkedIn and Naukri feed content visible to the signed-in user for direct job announcements. Verify that a post is a real opportunity and check its date and application instructions. Include suitable recent posts alongside search results.
+- Detect walk-in interviews in listings and feed posts. Tell the user the employer, role, venue/location, date and time, eligibility, contact or registration instructions, and source. Highlight urgent or already-past dates. Do not register or contact anyone without explicit user approval.
+- Avoid duplicate applications across search results and feed posts. Keep a concise list of jobs reviewed, excluded, and selected with links and reasons.
+
+## Prepare and submit
+
+- Tailor answers from the resume and verified profile information. Do not alter the resume or claim qualifications that the user has not supplied.
+- Before a final submit, provide the user the employer, title, location, posting date, application route, resume to be sent, and any nontrivial form answers. Ask for confirmation for that specific application. A general request to apply does not authorize sending an application that the user has not reviewed.
+- Submit only after the user confirms. If a page requires an unsupported step, asks for sensitive information not supplied, presents a legal certification, or offers an unclear answer, stop and ask the user. Never accept terms, attest to facts, pay fees, send messages, or make commitments on the user's behalf without specific approval.
+- After submission, confirm the observed result accurately. If not submitted, state why. Do not claim success based only on clicking a button.
+
+## Report
+
+Summarize the number of relevant jobs reviewed and applications submitted, with links and dates. Separate pending user confirmations from completed applications. Include all found walk-in interview details, even when there were no suitable online applications. Be clear about site visibility limits or dates that could not be verified.
