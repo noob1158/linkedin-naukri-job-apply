@@ -34,12 +34,22 @@ try {
     foreach ($target in $TargetPath) {
         $targetFull = [System.IO.Path]::GetFullPath($target)
         New-Item -ItemType Directory -Force -Path $targetFull | Out-Null
+        $changedCount = 0
         foreach ($file in $files) {
             $relative = $file.FullName.Substring($sourceDir.Length).TrimStart([char[]]@([char]92, [char]47))
             $destination = Join-Path $targetFull $relative
             $destinationDir = Split-Path -Parent $destination
             New-Item -ItemType Directory -Force -Path $destinationDir | Out-Null
-            Copy-Item -LiteralPath $file.FullName -Destination $destination -Force
+            $needsCopy = -not (Test-Path -LiteralPath $destination)
+            if (-not $needsCopy) {
+                $sourceHash = (Get-FileHash -LiteralPath $file.FullName -Algorithm SHA256).Hash
+                $targetHash = (Get-FileHash -LiteralPath $destination -Algorithm SHA256).Hash
+                $needsCopy = $sourceHash -ne $targetHash
+            }
+            if ($needsCopy) {
+                Copy-Item -LiteralPath $file.FullName -Destination $destination -Force
+                $changedCount++
+            }
         }
 
         foreach ($relative in @('SKILL.md', 'agents/openai.yaml', 'scripts/refresh-skill.ps1')) {
@@ -49,7 +59,12 @@ try {
                 throw "Refresh verification failed for $relative at $targetFull"
             }
         }
-        Write-Output "Updated $targetFull from GitHub $repoOwner/$repoName ($branch)."
+        if ($changedCount -gt 0) {
+            Write-Output "Updated $changedCount file(s) in $targetFull from GitHub $repoOwner/$repoName ($branch)."
+        }
+        else {
+            Write-Output "$targetFull already matches GitHub $repoOwner/$repoName ($branch)."
+        }
     }
 }
 catch {
